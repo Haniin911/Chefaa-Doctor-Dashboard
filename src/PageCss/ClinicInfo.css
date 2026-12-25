@@ -1,0 +1,324 @@
+/* ═══════════════════════════════════════════════
+   ClinicInfo.css — consistent with Home.css tokens
+   ═══════════════════════════════════════════════ */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700&display=swap');
+
+:root {
+  --blue-primary:   #1565c0;
+  --blue-dark:      #0d47a1;
+  --accent:         #2196f3;
+  --red:            #e53935;
+  --red-light:      #ffebee;
+  --text-primary:   #1a1a2e;
+  --text-secondary: #6b7280;
+  --text-muted:     #9ca3af;
+  --bg-page:        #f0f2f7;
+  --bg-card:        #ffffff;
+  --border:         #e8eaed;
+  --shadow-card:    0 2px 12px rgba(0,0,0,0.07);
+  --radius-card:    16px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+.ci-root {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg-page);
+  min-height: 100vh;
+  color: var(--text-primary);
+}
+
+/* ── Header ── */
+.ci-header {
+  position: sticky;
+  top: 0; z-index: 100;
+  background: #fff;
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.ci-back-btn {
+  display: flex; align-items: center; gap: 6px;
+  background: none; border: 1.5px solid var(--border); border-radius: 10px;
+  padding: 7px 13px; font-family: 'DM Sans', sans-serif;
+  font-size: 13px; font-weight: 600; color: var(--text-secondary);
+  cursor: pointer; flex-shrink: 0; transition: all .15s; white-space: nowrap;
+}
+.ci-back-btn:hover { border-color: var(--blue-primary); color: var(--blue-primary); }
+
+.ci-header-center {
+  flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px;
+}
+.ci-header-name-row {
+  display: flex; align-items: center; gap: 8px;
+}
+.ci-header-dot {
+  width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0;
+}
+.ci-header-title {
+  font-size: 16px; font-weight: 700; letter-spacing: -.3px;
+}
+.ci-header-badges {
+  display: flex; align-items: center; gap: 8px;
+}
+.ci-status-badge {
+  display: flex; align-items: center; gap: 5px;
+  font-size: 11px; font-weight: 600;
+  padding: 3px 9px; border-radius: 20px;
+}
+.ci-status-dot {
+  width: 6px; height: 6px; border-radius: 50;
+}
+.ci-header-city {
+  font-size: 11.5px; color: var(--text-secondary);
+}
+
+.ci-save-btn {
+  display: flex; align-items: center; gap: 6px;
+  background: var(--blue-primary); color: #fff;
+  border: none; border-radius: 10px; padding: 9px 18px;
+  font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 700;
+  cursor: pointer; flex-shrink: 0; transition: background .15s;
+  white-space: nowrap;
+}
+.ci-save-btn:hover { background: var(--blue-dark); }
+.ci-save-btn--saved { background: #16a34a; }
+
+/* ── Notices ── */
+.ci-notice {
+  display: flex; align-items: center; gap: 10px;
+  padding: 12px 20px; font-size: 13px;
+}
+.ci-notice--warn  { background: #fffbeb; color: #92400e; border-bottom: 1px solid #fde68a; }
+.ci-notice--error { background: #fef2f2; color: #b91c1c; border-bottom: 1px solid #fecaca; }
+.ci-notice strong { font-weight: 700; }
+
+/* ── Body ── */
+.ci-body {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 24px 16px 60px;
+  display: flex; flex-direction: column; gap: 22px;
+}
+
+/* ── Section ── */
+.ci-section-label {
+  display: flex; align-items: center; gap: 8px; margin-bottom: 8px;
+}
+.ci-section-icon {
+  width: 28px; height: 28px; border-radius: 8px;
+  background: #e8f0fe;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.ci-section-icon svg { stroke: var(--blue-primary); }
+.ci-section-title {
+  font-size: 13px; font-weight: 700;
+  color: var(--text-secondary); text-transform: uppercase; letter-spacing: .05em;
+}
+
+.ci-card {
+  background: var(--bg-card);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  padding: 20px;
+  display: flex; flex-direction: column; gap: 16px;
+}
+
+/* ── Grids ── */
+.ci-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.ci-grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+@media (max-width: 520px) {
+  .ci-grid-2 { grid-template-columns: 1fr; }
+  .ci-grid-3 { grid-template-columns: 1fr 1fr; }
+}
+
+/* ── Field ── */
+.ci-field { display: flex; flex-direction: column; gap: 5px; }
+.ci-field-label {
+  font-size: 11px; font-weight: 600; color: var(--text-secondary);
+  text-transform: uppercase; letter-spacing: .04em;
+}
+.ci-field-hint { font-size: 11px; color: var(--text-muted); font-style: italic; }
+
+/* ── Input ── */
+.ci-input {
+  padding: 10px 12px; border: 1.5px solid var(--border); border-radius: 10px;
+  font-family: 'DM Sans', sans-serif; font-size: 13.5px; color: var(--text-primary);
+  background: #fafbfc; outline: none; width: 100%;
+  transition: border-color .14s, background .14s;
+}
+.ci-input:focus { border-color: var(--blue-primary); background: #fff; }
+
+/* ── Day picker ── */
+.ci-day-picker { display: flex; gap: 6px; flex-wrap: wrap; }
+.ci-day-pick-btn {
+  padding: 6px 12px; border-radius: 8px;
+  border: 1.5px solid var(--border); background: #f8fafc;
+  font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 600;
+  color: var(--text-secondary); cursor: pointer; transition: all .13s;
+}
+.ci-day-pick-btn.active {
+  border-color: var(--blue-primary); background: #e8f0fe; color: var(--blue-primary);
+}
+.ci-day-pick-btn:hover:not(.active) { border-color: #94a3b8; color: var(--text-primary); }
+
+/* ── Days list ── */
+.ci-days-list { display: flex; flex-direction: column; gap: 10px; }
+
+.ci-day-row {
+  border: 1.5px solid var(--border); border-radius: 12px;
+  padding: 12px 14px; background: #fafbfc;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.ci-day-row-top {
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+}
+.ci-day-badge {
+  font-size: 11.5px; font-weight: 700; padding: 4px 10px; border-radius: 6px;
+  background: #e8f0fe; color: var(--blue-primary); flex-shrink: 0;
+  font-family: monospace;
+}
+
+.ci-time-pair { display: flex; align-items: center; gap: 6px; flex: 1; }
+.ci-time-input {
+  padding: 7px 10px; border: 1.5px solid var(--border); border-radius: 8px;
+  font-family: 'DM Sans', sans-serif; font-size: 13px; color: var(--text-primary);
+  background: #fff; outline: none; transition: border-color .13s;
+  width: 100px;
+}
+.ci-time-input:focus { border-color: var(--blue-primary); }
+.ci-time-input--sm { width: 88px; }
+.ci-time-arrow { font-size: 13px; color: var(--text-muted); }
+
+.ci-break-row {
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  padding-left: 14px; border-left: 2px solid #fde68a;
+}
+.ci-break-label { font-size: 11px; font-weight: 600; color: #92400e; min-width: 34px; }
+
+.ci-add-break-btn {
+  display: flex; align-items: center; gap: 5px;
+  font-size: 12px; font-weight: 600; color: var(--blue-primary);
+  background: none; border: none; cursor: pointer; font-family: 'DM Sans', sans-serif;
+  padding: 2px 0; width: fit-content; transition: opacity .13s;
+}
+.ci-add-break-btn:hover { opacity: .7; }
+
+/* ── Icon btn ── */
+.ci-icon-btn {
+  width: 28px; height: 28px; border-radius: 7px;
+  border: 1.5px solid var(--border); background: #fff;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; transition: all .13s; flex-shrink: 0;
+}
+.ci-icon-btn--danger { border-color: #fecaca; color: var(--red); }
+.ci-icon-btn--danger:hover { background: var(--red-light); }
+
+/* ── Summary pill ── */
+.ci-summary-row { display: flex; }
+.ci-summary-pill {
+  font-size: 12px; font-weight: 700; font-family: monospace;
+  padding: 5px 14px; border-radius: 20px;
+}
+
+/* ── Divider ── */
+.ci-divider { height: 1px; background: var(--border); }
+
+/* ── File Upload ── */
+.ci-file-upload {
+  display: flex; flex-direction: column; align-items: center; gap: 7px;
+  padding: 18px; border: 2px dashed var(--border); border-radius: 12px;
+  background: #fafbfc; color: var(--text-secondary);
+  font-size: 13px; font-weight: 500; cursor: pointer; text-align: center;
+  transition: border-color .15s, background .15s;
+}
+.ci-file-upload:hover { border-color: var(--blue-primary); background: #e8f0fe; color: var(--blue-primary); }
+.ci-file-upload svg { stroke: currentColor; }
+
+.ci-file-name {
+  font-size: 12px; color: var(--text-secondary);
+  background: #f0f2f7; border-radius: 8px; padding: 5px 12px;
+}
+
+/* ── License intro ── */
+.ci-license-intro {
+  font-size: 13px; color: var(--text-secondary);
+  background: #f8fafc; border-radius: 10px; padding: 10px 14px;
+  border-left: 3px solid var(--blue-primary);
+}
+
+/* ── Activation status ── */
+.ci-activation-status {
+  display: flex; align-items: center; gap: 10px;
+  padding: 12px 14px; border-radius: 10px;
+  border: 1.5px solid var(--border); background: #fafbfc;
+}
+.ci-activation-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+.ci-activation-label { font-size: 13.5px; font-weight: 700; color: var(--text-primary); }
+.ci-activation-sub   { font-size: 12px; color: var(--text-secondary); }
+
+/* ── Bottom Save ── */
+.ci-save-bottom {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  width: 100%; padding: 14px;
+  background: var(--blue-primary); color: #fff;
+  border: none; border-radius: 14px;
+  font-family: 'DM Sans', sans-serif; font-size: 15px; font-weight: 700;
+  cursor: pointer; transition: background .18s;
+  box-shadow: 0 4px 14px rgba(21,101,192,.3);
+}
+.ci-save-bottom:hover { background: var(--blue-dark); }
+.ci-save-bottom.ci-save-btn--saved { background: #16a34a; }
+
+.ci-day-slot-controls {
+  display: flex;
+  gap: 12px;
+  margin: 8px 0 4px;
+  flex-wrap: wrap;
+}
+
+.ci-day-slot-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 130px;
+}
+
+.ci-day-slot-label {
+  font-size: 0.75rem;
+  color: #64748b;
+  font-weight: 500;
+}
+
+.ci-input--sm {
+  padding: 5px 8px;
+  font-size: 0.85rem;
+  width: 90px;
+}
+
+.ci-autocalc-btn {
+  padding: 5px 9px;
+  font-size: 0.8rem;
+  background: #f0f9ff;
+  color: #0369a1;
+  border: 1.5px solid #bae6fd;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background 0.15s;
+}
+.ci-autocalc-btn:hover {
+  background: #e0f2fe;
+}
+/* ── Desktop ── */
+@media (min-width: 900px) {
+  .ci-header { padding: 12px 40px; }
+  .ci-body   { padding: 28px 24px 60px; }
+}

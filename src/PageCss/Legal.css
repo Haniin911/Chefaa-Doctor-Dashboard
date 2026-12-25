@@ -1,0 +1,291 @@
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Figtree:wght@400..700&display=swap");
+
+/* ───────── Tokens (same palette as Login.css) ───────── */
+.legal-page {
+  --ink: #0a2e2f;
+  --ink-soft: #3d5a5b;
+  --teal: #0f8f7e;
+  --teal-dark: #0b6f62;
+  --mint: #d4f1ea;
+  --mint-line: #bfe3da;
+  --paper: #f4faf8;
+  --line: #d3e3df;
+  --pulse: #ff6a5c;
+
+  --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Figtree", "Segoe UI", system-ui, sans-serif;
+
+  min-height: 100vh;
+  background: var(--paper);
+  font-family: var(--font-body);
+  color: var(--ink);
+}
+
+.legal-page *,
+.legal-page *::before,
+.legal-page *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+.legal-main {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 20px 20px 64px;
+}
+
+/* ───────── Hero ───────── */
+.legal-hero {
+  position: relative;
+  overflow: hidden;
+  border-radius: 28px;
+  padding: 48px 48px 44px;
+  color: #fff;
+  background:
+    radial-gradient(900px 500px at 85% -10%, rgba(32, 190, 166, 0.35), transparent 60%),
+    radial-gradient(600px 400px at -10% 110%, rgba(15, 143, 126, 0.35), transparent 60%),
+    var(--ink);
+}
+
+.legal-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.07;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'%3E%3Cpath d='M20 14h4v6h6v4h-6v6h-4v-6h-6v-4h6z' fill='white'/%3E%3C/svg%3E");
+  background-size: 44px 44px;
+  mask-image: linear-gradient(to bottom, #000 20%, transparent 90%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 20%, transparent 90%);
+}
+
+.legal-hero > * {
+  position: relative;
+}
+
+.legal-hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  font-size: 0.82rem;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+.legal-hero-title {
+  margin: 0 0 12px;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4.5vw, 3rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.legal-hero-sub {
+  margin: 0 0 18px;
+  max-width: 52ch;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+
+.legal-hero-date {
+  margin: 0;
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+/* ───────── Body: TOC + card ───────── */
+.legal-body {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: 28px;
+  margin-top: 24px;
+  align-items: start;
+}
+
+.legal-toc {
+  position: sticky;
+  top: 20px;
+  padding: 20px;
+  border: 1.5px solid var(--line);
+  border-radius: 18px;
+  background: #fff;
+  max-height: calc(100vh - 40px);
+  overflow-y: auto;
+}
+
+.legal-toc-title {
+  margin: 0 0 10px;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.legal-toc ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.legal-toc a {
+  display: block;
+  padding: 7px 10px;
+  border-radius: 9px;
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+  text-decoration: none;
+  transition: background 0.2s, color 0.2s;
+}
+
+.legal-toc a:hover {
+  background: var(--mint);
+  color: var(--ink);
+}
+
+.legal-card {
+  padding: 40px 44px;
+  border: 1.5px solid var(--line);
+  border-radius: 24px;
+  background: #fff;
+}
+
+.legal-section {
+  scroll-margin-top: 24px;
+  padding-bottom: 28px;
+  margin-bottom: 28px;
+  border-bottom: 1px solid var(--line);
+}
+
+.legal-section:last-of-type {
+  border-bottom: 0;
+  margin-bottom: 8px;
+}
+
+.legal-section h2 {
+  margin: 0 0 12px;
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.legal-section p,
+.legal-section li {
+  max-width: 68ch;
+  color: var(--ink-soft);
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+.legal-section p {
+  margin: 0 0 12px;
+}
+
+.legal-section ul {
+  margin: 0 0 12px;
+  padding-left: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.legal-section li {
+  position: relative;
+  padding-left: 22px;
+}
+
+.legal-section li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0.7em;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--teal);
+}
+
+/* ───────── Footer links ───────── */
+.legal-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 8px;
+}
+
+.legal-back,
+.legal-other {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--teal-dark);
+  text-decoration: none;
+}
+
+.legal-back:hover,
+.legal-other:hover {
+  text-decoration: underline;
+}
+
+.legal-page a:focus-visible {
+  outline: 3px solid rgba(15, 143, 126, 0.45);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* ───────── Responsive ───────── */
+@media (max-width: 900px) {
+  .legal-body {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .legal-toc {
+    position: static;
+    max-height: none;
+  }
+
+  .legal-toc ol {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .legal-toc a {
+    border: 1px solid var(--line);
+    padding: 6px 12px;
+    font-size: 0.85rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .legal-main {
+    padding: 12px 12px 48px;
+  }
+
+  .legal-hero {
+    padding: 32px 22px 30px;
+    border-radius: 22px;
+  }
+
+  .legal-card {
+    padding: 26px 20px;
+    border-radius: 20px;
+  }
+}

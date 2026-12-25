@@ -1,0 +1,402 @@
+/* ═══════════════════════════════════════════
+   AI chat — prefix aic-
+   (new prefix: the old inline CSS used ac-*, which also collided with the
+   old Home modal classes ac-overlay / ac-modal.)
+   AI pages keep the violet --ai accent used by the sidebar's AI section.
+   Depends on tokens.css. Never declare :root here.
+   ═══════════════════════════════════════════ */
+.aic-page {
+  display: flex;
+  flex-direction: column;
+  max-width: 880px;
+  height: calc(100vh - var(--topbar-h, 68px) - 68px);
+  min-height: 520px;
+  margin: 0 auto;
+  color: var(--ink);
+}
+
+.aic-page h1,
+.aic-page h3,
+.aic-page p {
+  margin: 0;
+}
+
+/* ───────── Header ───────── */
+.aic-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-shrink: 0;
+  margin-bottom: 18px;
+}
+
+.aic-header__icon {
+  width: 48px;
+  height: 48px;
+  flex: none;
+  border-radius: 16px;
+  background: var(--ai);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 12px 24px -12px rgba(91, 82, 214, 0.8);
+}
+
+.aic-header__text {
+  flex: 1;
+  min-width: 0;
+}
+
+.aic-header h1 {
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 3vw, 1.9rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+}
+
+.aic-header p {
+  margin-top: 5px;
+  font-size: 0.88rem;
+  color: var(--ink-soft);
+}
+
+.aic-clear {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  flex: none;
+  height: 36px;
+  padding: 0 14px;
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s, background 0.2s;
+}
+
+.aic-clear:hover {
+  color: var(--danger);
+  border-color: #f6c9c4;
+  background: var(--danger-soft);
+}
+
+/* ───────── Window ───────── */
+.aic-window {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: #fff;
+  box-shadow: var(--shadow-card);
+}
+
+.aic-messages {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 22px 22px 10px;
+  overflow-y: auto;
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+}
+
+/* ───────── Empty state ───────── */
+.aic-empty {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 24px 12px;
+  text-align: center;
+}
+
+.aic-empty__ring {
+  width: 64px;
+  height: 64px;
+  margin-bottom: 6px;
+  border-radius: 20px;
+  background: var(--ai-soft);
+  color: var(--ai);
+  display: grid;
+  place-items: center;
+}
+
+.aic-empty h3 {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.aic-empty p {
+  max-width: 340px;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+
+.aic-suggestions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  width: 100%;
+  max-width: 520px;
+  margin-top: 18px;
+}
+
+.aic-suggestion {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+  background: #fff;
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--ink-soft);
+  text-align: start;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s, color 0.2s, transform 0.2s var(--ease);
+}
+
+.aic-suggestion svg {
+  flex: none;
+  color: var(--ai);
+}
+
+.aic-suggestion:hover {
+  border-color: var(--ai);
+  background: var(--ai-soft);
+  color: var(--ai);
+  transform: translateY(-2px);
+}
+
+/* ───────── Messages ───────── */
+.aic-msg {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.aic-msg--user {
+  flex-direction: row-reverse;
+}
+
+.aic-msg__col {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  max-width: 74%;
+}
+
+.aic-msg--user .aic-msg__col {
+  align-items: flex-end;
+}
+
+.aic-avatar {
+  width: 32px;
+  height: 32px;
+  flex: none;
+  border-radius: 50%;
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
+.aic-avatar--ai   { background: var(--ai); }
+.aic-avatar--user { background: var(--teal); }
+
+.aic-bubble {
+  padding: 11px 15px;
+  border-radius: 18px;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  word-break: break-word;
+}
+
+.aic-bubble--ai {
+  border: 1px solid var(--line);
+  border-end-start-radius: 5px;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.aic-bubble--user {
+  border-end-end-radius: 5px;
+  background: var(--ink);
+  color: #fff;
+}
+
+.aic-bubble--error {
+  border-color: #f6c9c4;
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.aic-bubble strong {
+  font-weight: 700;
+}
+
+.aic-time {
+  margin-top: 4px;
+  padding: 0 4px;
+  font-size: 0.68rem;
+  color: var(--ink-mute);
+}
+
+/* Typing */
+.aic-typing {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  width: fit-content;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  border-end-start-radius: 5px;
+  background: var(--paper);
+}
+
+.aic-typing span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ai);
+  animation: aic-bounce 1.2s infinite;
+}
+
+.aic-typing span:nth-child(2) { animation-delay: 0.2s; }
+.aic-typing span:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes aic-bounce {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.5; }
+  30%           { transform: translateY(-5px); opacity: 1; }
+}
+
+/* ───────── Input ───────── */
+.aic-input {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  flex-shrink: 0;
+  padding: 14px 16px;
+  border-top: 1px solid var(--line);
+}
+
+.aic-textarea {
+  flex: 1;
+  min-height: 46px;
+  max-height: 120px;
+  padding: 12px 16px;
+  border: 1.5px solid var(--line);
+  border-radius: 16px;
+  background: #fff;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: var(--ink);
+  resize: none;
+  overflow-y: auto;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.aic-textarea:focus {
+  outline: none;
+  border-color: var(--ai);
+  box-shadow: 0 0 0 4px rgba(91, 82, 214, 0.15);
+}
+
+.aic-textarea::placeholder {
+  color: var(--ink-mute);
+}
+
+.aic-textarea:disabled {
+  background: var(--paper);
+}
+
+.aic-send {
+  width: 46px;
+  height: 46px;
+  flex: none;
+  border: 0;
+  border-radius: 16px;
+  background: var(--ai);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: 0 12px 22px -12px rgba(91, 82, 214, 0.9);
+  transition: background 0.2s, transform 0.15s;
+}
+
+[dir="rtl"] .aic-send svg {
+  transform: scaleX(-1);
+}
+
+.aic-send:hover:not(:disabled) {
+  background: #4a42c0;
+  transform: translateY(-1px);
+}
+
+.aic-send:disabled {
+  background: #c9dcd7;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+.aic-note {
+  flex-shrink: 0;
+  padding: 0 16px 12px;
+  text-align: center;
+  font-size: 0.72rem;
+  color: var(--ink-mute);
+}
+
+/* ───────── Responsive ───────── */
+@media (max-width: 900px) {
+  .aic-page {
+    /* viewport − topbar − dl-main padding (18 + 96 for bottom nav) */
+    height: calc(100vh - var(--topbar-h, 68px) - 114px);
+  }
+  .aic-msg__col {
+    max-width: 86%;
+  }
+}
+
+@media (max-width: 560px) {
+  .aic-suggestions {
+    grid-template-columns: 1fr;
+  }
+  .aic-messages {
+    padding: 16px 14px 8px;
+  }
+  .aic-header p {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aic-messages {
+    scroll-behavior: auto;
+  }
+  .aic-typing span {
+    animation: none;
+  }
+  .aic-suggestion {
+    transition: none;
+  }
+}

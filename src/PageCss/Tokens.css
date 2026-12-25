@@ -1,0 +1,90 @@
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Cairo:wght@400..700&family=Figtree:wght@400..700&display=swap");
+
+/* ═══════════════════════════════════════════
+   Shared tokens — same palette as WelcomePage / Login
+   Import once at the app shell (DashboardLayout).
+   ═══════════════════════════════════════════ */
+:root {
+  /* Core palette */
+  --ink: #0a2e2f;
+  --ink-soft: #3d5a5b;
+  --ink-mute: #6f8e8b;
+  --teal: #0f8f7e;
+  --teal-dark: #0b6f62;
+  --teal-bright: #20bea6;
+  --mint: #d4f1ea;
+  --paper: #f4faf8;
+  --surface: #ffffff;
+  --line: #d3e3df;
+  --pulse: #ff6a5c;
+
+  /* Status */
+  --danger: #d6453a;
+  --danger-soft: #ffe6e3;
+  --warn: #a35f00;
+  --warn-soft: #fff0d9;
+  --info: #2b7fd1;
+  --info-soft: #e3f2ff;
+  --ai: #5b52d6;
+  --ai-soft: #ecebfb;
+
+  /* Shape + motion */
+  --r-sm: 12px;
+  --r-md: 16px;
+  --r-lg: 22px;
+  --r-xl: 28px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --shadow-card: 0 1px 2px rgba(10, 46, 47, 0.04), 0 18px 40px -28px rgba(10, 46, 47, 0.35);
+  --shadow-pop: 0 24px 50px -18px rgba(10, 46, 47, 0.35);
+
+  /* Type */
+  --font-display: "Bricolage Grotesque", "Cairo", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Figtree", "Cairo", "Segoe UI", system-ui, sans-serif;
+
+  /* Legacy aliases so pages not migrated yet pick up the new palette */
+  --brand: var(--teal);
+  --brand-light: var(--mint);
+  --bg: var(--paper);
+  --border: var(--line);
+  --text: var(--ink);
+  --muted: var(--ink-soft);
+  --soft: var(--ink-mute);
+  --ai-light: var(--ai-soft);
+  --radius: var(--r-sm);
+  --shadow: var(--shadow-card);
+}
+
+/* Arabic: Cairo for everything (Bricolage/Figtree have no Arabic glyphs) */
+[dir="rtl"] {
+  --font-display: "Cairo", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Cairo", "Segoe UI", system-ui, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  line-height: 1.5;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid rgba(15, 143, 126, 0.45);
+  outline-offset: 2px;
+}

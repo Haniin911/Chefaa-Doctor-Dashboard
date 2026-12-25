@@ -1,0 +1,273 @@
+/* ═══════════════════════════════════════════
+   SignUp.css
+   بيعتمد بالكامل على تصميم Login.css (نفس الألوان والخطوط والـ tokens)
+   لازم Login.css يتحمّل قبله. هنا بس الحاجات الخاصة بالـ SignUp (su-*)
+   ═══════════════════════════════════════════ */
+
+/* ───────── Form wrapper ───────── */
+.su-wrap {
+  width: 100%;
+  max-width: 540px;
+  margin: auto 0; /* centering آمن: لو الفورم أطول من الشاشة مش هيتقص من فوق */
+}
+
+.su-field {
+  min-width: 0;
+}
+
+/* صفّين جنب بعض (Full name / Username ... إلخ) */
+.su-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+/* ───────── Select (نفس شكل الـ input) ───────── */
+.login-input-group select {
+  width: 100%;
+  height: 50px;
+  padding: 0 42px 0 44px;
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  background: var(--field);
+  font-family: inherit;
+  font-size: 0.975rem;
+  color: var(--ink);
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.login-input-group select.is-empty {
+  color: #9bb2af;
+}
+
+.login-input-group select option {
+  color: var(--ink);
+}
+
+.login-input-group select:hover {
+  border-color: #aecfc8;
+}
+
+.login-input-group select:focus {
+  outline: none;
+  border-color: var(--teal);
+  box-shadow: 0 0 0 4px rgba(15, 143, 126, 0.15);
+}
+
+.login-input-group.error-state select {
+  border-color: var(--danger);
+}
+
+.login-input-group.error-state select:focus {
+  box-shadow: 0 0 0 4px rgba(214, 69, 58, 0.15);
+}
+
+.su-chevron {
+  position: absolute;
+  right: 14px;
+  color: #6f8e8b;
+  pointer-events: none;
+  transition: color 0.2s;
+}
+
+.login-input-group:focus-within .su-chevron {
+  color: var(--teal);
+}
+
+/* ───────── Upload ───────── */
+.su-upload {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1.5px dashed #aecfc8;
+  border-radius: 12px;
+  background: var(--field);
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+}
+
+.su-upload:hover {
+  border-color: var(--teal);
+  background: var(--paper);
+}
+
+.su-upload:focus-within {
+  border-color: var(--teal);
+  box-shadow: 0 0 0 4px rgba(15, 143, 126, 0.15);
+}
+
+.su-upload.error-state {
+  border-color: var(--danger);
+}
+
+.su-upload-icon {
+  flex: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: var(--mint);
+  color: var(--teal-dark);
+  display: grid;
+  place-items: center;
+}
+
+.su-upload-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.su-upload-title {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--ink-soft);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.su-upload-title strong {
+  color: var(--teal-dark);
+  font-weight: 700;
+}
+
+.su-upload-hint {
+  font-size: 0.78rem;
+  color: #6f8e8b;
+}
+
+/* الـ input الحقيقي مخفي لكن لسه accessible بالكيبورد */
+.su-file {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+/* ───────── Terms ───────── */
+.su-terms {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.su-terms input[type="checkbox"] {
+  flex: none;
+  width: 17px;
+  height: 17px;
+  margin: 2px 0 0;
+  accent-color: var(--teal);
+  cursor: pointer;
+}
+
+.su-terms label {
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+
+.su-terms label a {
+  color: var(--teal-dark);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.su-terms label a:hover {
+  color: var(--teal);
+}
+
+/* ───────── Responsive ───────── */
+@media (max-width: 900px) {
+  .su-wrap {
+    max-width: 520px;
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 560px) {
+  .su-row {
+    grid-template-columns: 1fr;
+    gap: 18px; /* نفس gap الفورم */
+  }
+}
+
+/* ═══════════════════════════════════════════
+   FIT-TO-SCREEN على الديسكتوب (زي Login بالظبط)
+   لو الشاشة قصيرة جدًا الفورم نفسه بيعمل scroll جواه
+   ═══════════════════════════════════════════ */
+@media (min-width: 901px) {
+  .login-page.su-page .login-split-left {
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--mint-line) transparent;
+    padding-top: clamp(4px, 1vh, 12px);
+    padding-bottom: clamp(4px, 1vh, 12px);
+  }
+
+  .login-page.su-page .su-wrap {
+    max-width: clamp(380px, 38vw, 540px);
+  }
+
+  .login-page.su-page .login-form-title {
+    font-size: clamp(1.5rem, 4vh, 2rem);
+    margin-bottom: 0.6vh;
+  }
+
+  .login-page.su-page .login-form-subtitle {
+    margin-bottom: clamp(10px, 2.2vh, 20px);
+  }
+
+  .login-page.su-page .login-form {
+    gap: clamp(8px, 1.5vh, 14px);
+  }
+
+  .login-page.su-page .su-row {
+    gap: clamp(8px, 1.2vw, 14px);
+  }
+
+  .login-page.su-page .login-field-label {
+    margin-bottom: clamp(3px, 0.6vh, 6px);
+  }
+
+  .login-page.su-page .login-input-group input,
+  .login-page.su-page .login-input-group select {
+    height: clamp(38px, 5.2vh, 46px);
+    font-size: clamp(0.82rem, 1.9vh, 0.92rem);
+  }
+
+  .login-page.su-page .su-upload {
+    padding: clamp(7px, 1.3vh, 11px) 14px;
+  }
+
+  .login-page.su-page .su-upload-icon {
+    width: clamp(30px, 4.6vh, 38px);
+    height: clamp(30px, 4.6vh, 38px);
+  }
+
+  .login-page.su-page .su-upload-title {
+    font-size: clamp(0.78rem, 1.8vh, 0.88rem);
+  }
+
+  .login-page.su-page .su-upload-hint {
+    font-size: clamp(0.68rem, 1.5vh, 0.76rem);
+  }
+
+  .login-page.su-page .su-terms label {
+    font-size: clamp(0.76rem, 1.7vh, 0.84rem);
+  }
+
+  .login-page.su-page .login-submit-btn {
+    height: clamp(40px, 5.6vh, 48px);
+  }
+}

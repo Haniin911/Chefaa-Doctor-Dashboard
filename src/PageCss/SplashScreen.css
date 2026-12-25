@@ -1,0 +1,242 @@
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Figtree:wght@400..700&display=swap");
+
+/* ───────── Tokens (same palette as the login page) ───────── */
+.splash-container {
+  --ink: #0a2e2f;
+  --teal: #0f8f7e;
+  --teal-dark: #0b6f62;
+  --teal-glow: #20bea6;
+  --mint: #d4f1ea;
+  --pulse: #ff6a5c;
+
+  --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Figtree", "Segoe UI", system-ui, sans-serif;
+
+  position: relative;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  font-family: var(--font-body);
+  color: #fff;
+  background:
+    radial-gradient(900px 500px at 85% -10%, rgba(32, 190, 166, 0.35), transparent 60%),
+    radial-gradient(600px 400px at -10% 110%, rgba(15, 143, 126, 0.35), transparent 60%),
+    var(--ink);
+}
+
+.splash-container *,
+.splash-container *::before,
+.splash-container *::after {
+  box-sizing: border-box;
+}
+
+/* ───────── Background layers ───────── */
+
+/* medical-cross pattern, fading out toward the bottom */
+.splash-grid {
+  position: absolute;
+  inset: 0;
+  opacity: 0.07;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'%3E%3Cpath d='M20 14h4v6h6v4h-6v6h-4v-6h-6v-4h6z' fill='white'/%3E%3C/svg%3E");
+  background-size: 44px 44px;
+  mask-image: linear-gradient(to bottom, #000 30%, transparent 85%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 30%, transparent 85%);
+}
+
+.splash-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(70px);
+  pointer-events: none;
+}
+
+.splash-orb--1 {
+  width: 380px;
+  height: 380px;
+  top: -120px;
+  right: -80px;
+  background: rgba(32, 190, 166, 0.28);
+  animation: splash-float 9s ease-in-out infinite;
+}
+
+.splash-orb--2 {
+  width: 320px;
+  height: 320px;
+  bottom: -110px;
+  left: -90px;
+  background: rgba(15, 143, 126, 0.32);
+  animation: splash-float 11s ease-in-out infinite reverse;
+}
+
+@keyframes splash-float {
+  0%, 100% { transform: translate(0, 0); }
+  50%      { transform: translate(18px, 22px); }
+}
+
+/* ───────── Content ───────── */
+.splash-content {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 440px;
+  padding: 32px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+/* rounded-square teal icon, like the login brand icon */
+.logo-ring {
+  position: relative;
+  width: 76px;
+  height: 76px;
+  margin-bottom: 22px;
+  border-radius: 22px;
+  background: var(--teal);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 18px 40px -12px rgba(15, 143, 126, 0.75);
+}
+
+/* soft heartbeat ripple behind the icon */
+.logo-ring::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 2px solid var(--teal-glow);
+  animation: splash-ripple 2.4s ease-out infinite;
+}
+
+@keyframes splash-ripple {
+  0%   { transform: scale(1);   opacity: 0.7; }
+  100% { transform: scale(1.7); opacity: 0; }
+}
+
+.splash-container .brand-text {
+  margin: 0 0 14px;
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 8vw, 3.6rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: #fff;
+}
+
+/* pill badge, same as the login panel badge */
+.brand-subtitle {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: #fff;
+}
+
+.brand-subtitle::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--pulse);
+  box-shadow: 0 0 0 0 rgba(255, 106, 92, 0.6);
+  animation: splash-beat 1.8s ease-out infinite;
+}
+
+@keyframes splash-beat {
+  0%   { box-shadow: 0 0 0 0 rgba(255, 106, 92, 0.55); }
+  70%  { box-shadow: 0 0 0 8px rgba(255, 106, 92, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(255, 106, 92, 0); }
+}
+
+/* the divider is now an animated heartbeat line */
+.splash-divider {
+  width: 160px;
+  height: 36px;
+  margin: 26px 0 18px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 36' fill='none' stroke='%23ff6a5c' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M0 18h50l8 0 6-12 8 26 7-18 5 4h76'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  animation: splash-ecg 3.6s ease-in-out infinite;
+}
+
+@keyframes splash-ecg {
+  0%   { clip-path: inset(0 100% 0 0); opacity: 1; }
+  55%  { clip-path: inset(0 0 0 0);    opacity: 1; }
+  85%  { clip-path: inset(0 0 0 0);    opacity: 1; }
+  100% { clip-path: inset(0 0 0 0);    opacity: 0; }
+}
+
+.splash-text {
+  margin: 0;
+  max-width: 34ch;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+/* ───────── Start button ───────── */
+/* framer-motion handles hover/tap transforms, so only colors transition here */
+.start-btn {
+  margin-top: 36px;
+  width: 64px;
+  height: 64px;
+  border: 0;
+  border-radius: 20px;
+  background: var(--teal);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: 0 16px 34px -10px rgba(15, 143, 126, 0.8);
+  transition: background 0.2s, box-shadow 0.2s;
+}
+
+.start-btn:hover {
+  background: var(--teal-glow);
+  box-shadow: 0 20px 40px -10px rgba(32, 190, 166, 0.85);
+}
+
+.start-btn:focus-visible {
+  outline: 3px solid rgba(255, 255, 255, 0.55);
+  outline-offset: 3px;
+}
+
+/* ───────── Responsive ───────── */
+@media (max-width: 480px) {
+  .logo-ring {
+    width: 68px;
+    height: 68px;
+    border-radius: 20px;
+  }
+  .splash-text {
+    font-size: 0.98rem;
+  }
+}
+
+@media (max-height: 640px) {
+  .splash-content { padding: 16px 24px; }
+  .logo-ring { margin-bottom: 14px; }
+  .splash-divider { margin: 14px 0 10px; height: 28px; }
+  .start-btn { margin-top: 22px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .splash-orb,
+  .logo-ring::before,
+  .brand-subtitle::before,
+  .splash-divider {
+    animation: none;
+  }
+}
