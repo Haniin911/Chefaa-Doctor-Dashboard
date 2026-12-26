@@ -1,20 +1,26 @@
+<div align="center">
+
 # Chefaa Doctor Dashboard
 
-The doctor portal of the **Shefaa** healthcare platform. Doctors use it to manage clinics and working hours, see the day's patients, write prescriptions, follow payments, and get AI summaries of their practice.
+**One place for doctors to run their clinics, patients, and payments.**
 
-**[Open the live site](https://chefaa-doctor-dashboard.vercel.app)**
+[Live site](https://chefaa-doctor-dashboard.vercel.app) · [Features](#features) · [Screenshots](#screenshots) · [Run it locally](#run-it-locally) · [Backend](https://github.com/SondosAhmed16/shefaa-backend)
 
-![React](https://img.shields.io/badge/React-19-149eca?logo=react&logoColor=white)
-![Redux Toolkit](https://img.shields.io/badge/Redux_Toolkit-RTK_Query-764abc?logo=redux&logoColor=white)
-![Vite](https://img.shields.io/badge/Vite-8-646cff?logo=vite&logoColor=white)
-![Node.js](https://img.shields.io/badge/API-Node.js_%2B_Express-339933?logo=nodedotjs&logoColor=white)
-![MongoDB](https://img.shields.io/badge/Database-MongoDB-47a248?logo=mongodb&logoColor=white)
+<p>
+  <img alt="React" src="https://img.shields.io/badge/React-19-149eca?logo=react&logoColor=white">
+  <img alt="Redux Toolkit" src="https://img.shields.io/badge/Redux_Toolkit-RTK_Query-764abc?logo=redux&logoColor=white">
+  <img alt="Vite" src="https://img.shields.io/badge/Vite-8-646cff?logo=vite&logoColor=white">
+  <img alt="Node.js" src="https://img.shields.io/badge/API-Node.js_%2B_Express-339933?logo=nodedotjs&logoColor=white">
+  <img alt="MongoDB" src="https://img.shields.io/badge/Database-MongoDB-47a248?logo=mongodb&logoColor=white">
+</p>
 
-![Chefaa landing page](docs/welcome.png)
+<img src="docs/home.png" alt="Doctor dashboard home page with daily totals, a weekly chart, and recent activity" width="100%">
 
-| Sign in | Create an account |
-| --- | --- |
-| ![Sign-in page](docs/login.png) | ![Sign-up page](docs/signup.png) |
+</div>
+
+## Overview
+
+Chefaa is the doctor portal of the **Shefaa** healthcare platform. Doctors use it to manage clinics and working hours, see the day's patients, write prescriptions, follow payments, and get AI summaries of their practice. It works on desktop and mobile, and the home page and navigation are available in English and Arabic with a right-to-left layout.
 
 ## Features
 
@@ -31,6 +37,46 @@ The doctor portal of the **Shefaa** healthcare platform. Doctors use it to manag
 | **Account** | Edit the profile, change the password, manage active sessions, and turn on two-factor authentication |
 
 New doctors sign up with their membership card, and the account is activated after verification.
+
+## Screenshots
+
+All names, figures, and AI text in the dashboard screenshots are sample data.
+
+<table>
+<tr>
+<td width="50%"><img src="docs/patients.png" alt="Patient list beside a patient profile"><br><b>Today's patients</b></td>
+<td width="50%"><img src="docs/schedule.png" alt="Weekly calendar with day slots for two clinics"><br><b>Clinic schedule</b></td>
+</tr>
+<tr>
+<td width="50%"><img src="docs/clinic-progress.png" alt="Appointment status chart and cards for one clinic"><br><b>Clinic progress</b></td>
+<td width="50%"><img src="docs/payments.png" alt="Monthly revenue and platform fee breakdown"><br><b>Payments</b></td>
+</tr>
+<tr>
+<td width="50%"><img src="docs/reviews.png" alt="Average rating and review list"><br><b>Patient reviews</b></td>
+<td width="50%"><img src="docs/home-arabic.png" alt="Home page in Arabic, right to left"><br><b>Arabic layout</b></td>
+</tr>
+<tr>
+<td width="50%"><img src="docs/ai-assistant.png" alt="AI chat with suggested questions"><br><b>AI assistant</b></td>
+<td width="50%"><img src="docs/ai-financials.png" alt="Revenue summary, forecast, and trends"><br><b>AI financial analysis</b></td>
+</tr>
+</table>
+
+<details>
+<summary><b>Landing page, sign-in, sign-up, and mobile</b></summary>
+<br>
+
+<table>
+<tr>
+<td width="50%"><img src="docs/welcome.png" alt="Landing page"><br><b>Landing page</b></td>
+<td width="50%"><img src="docs/login.png" alt="Sign-in page"><br><b>Sign in</b></td>
+</tr>
+<tr>
+<td width="50%"><img src="docs/signup.png" alt="Sign-up page with membership card upload"><br><b>Create an account</b></td>
+<td width="50%"><img src="docs/mobile-home.png" width="260" alt="Home page on a phone"><br><b>Mobile</b></td>
+</tr>
+</table>
+
+</details>
 
 ## Tech stack
 
