@@ -390,7 +390,7 @@ const revokeAll = async () => {
         {/* ── Notice ── */}
         <div className="ps-notice">
           <ShieldIcon />
-          <span>Password last changed <strong>3 months ago</strong>. We recommend updating it regularly.</span>
+          <span>Use a strong password and update it regularly to keep your account secure.</span>
         </div>
 
         {/* ── Change Password ── */}

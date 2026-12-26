@@ -38,11 +38,13 @@ const CHART_FONT      = "Figtree, Cairo, 'Segoe UI', sans-serif";
 // ─────────────────────────────────────────────
 // BUILD WEEKLY + RECENT
 // ─────────────────────────────────────────────
+function localDateStr(d) {
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+}
 function buildWeeklyAndRecent(appointments = []) {
   const sorted    = [...appointments].sort((a, b) => new Date(b.date) - new Date(a.date));
   const recent    = sorted.slice(0, 5);
-  const cairoNow  = new Date(Date.now() + 3 * 60 * 60 * 1000);
-  const weekStart = new Date(cairoNow);
+  const weekStart = new Date();
   weekStart.setHours(0, 0, 0, 0);
   const dow = weekStart.getDay();
   weekStart.setDate(weekStart.getDate() - (dow === 6 ? 0 : dow + 1));
@@ -50,7 +52,7 @@ function buildWeeklyAndRecent(appointments = []) {
   for (let i = 0; i < 7; i++) {
     const d = new Date(weekStart);
     d.setDate(d.getDate() + i);
-    const dStr = d.toISOString().slice(0, 10);
+    const dStr = localDateStr(d);
     labels.push(DAY_NAMES[d.getDay()]);
     const dayAppts = appointments.filter(a => a.date?.slice(0, 10) === dStr);
     completed.push(dayAppts.filter(a => a.status === "completed").length);
