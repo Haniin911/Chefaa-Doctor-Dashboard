@@ -5,7 +5,7 @@ import {
   AlertTriangle, Check, Loader2,
 } from "lucide-react";
 import { useGetDoctorProfileQuery, useUpdateDoctorProfileMutation } from "../store/api";
-import "../PageCss/tokens.css";
+import "../PageCss/Tokens.css";
 import "../PageCss/EditProfile.css";
 
 // ─────────────────────────────────────────────

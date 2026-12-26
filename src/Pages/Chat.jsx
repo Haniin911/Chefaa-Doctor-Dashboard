@@ -4,7 +4,7 @@ import {
   Sparkles, Send, Trash2, CalendarDays, Wallet, Building2, Users, Hourglass, Star,
 } from "lucide-react";
 import { useSendAIChatMessageMutation } from "../store/api";
-import "../PageCss/tokens.css";
+import "../PageCss/Tokens.css";
 import "../PageCss/Chat.css";
 
 // ─────────────────────────────────────────────

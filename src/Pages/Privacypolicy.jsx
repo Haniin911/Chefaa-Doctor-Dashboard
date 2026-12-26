@@ -1,4 +1,4 @@
-import LegalLayout from "../components/LegalLayout";
+import LegalLayout from "../components/Legallayout";
 
 /* ⚠️ Replace the [bracketed] placeholders and have a lawyer review before launch. */
 const SECTIONS = [

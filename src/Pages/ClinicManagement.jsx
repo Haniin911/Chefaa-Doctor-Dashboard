@@ -9,7 +9,7 @@ import {
   useGetDaySlotsQuery,
   useGetAppointmentsQuery,
 } from "../store/api";
-import "../PageCss/tokens.css";
+import "../PageCss/Tokens.css";
 import "../PageCss/ClinicManagement.css";
 
 // ─────────────────────────────────────────────

@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { useSelector } from "react-redux";
 import { Star, AlertTriangle, X, Trash2, Loader2 } from "lucide-react";
 import { useGetReviewsQuery, useGetDoctorProfileQuery } from "../store/api";
-import "../PageCss/tokens.css";
+import "../PageCss/Tokens.css";
 import "../PageCss/Reviews.css";
 
 const API = import.meta.env.VITE_API_URL?.replace("/auth", "") || "https://shefaa-backend.vercel.app/api";

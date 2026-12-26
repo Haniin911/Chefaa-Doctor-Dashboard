@@ -9,8 +9,8 @@ import {
 } from "lucide-react";
 import { logout } from "../store/authSlice";
 import { useGetAppointmentsQuery } from "../store/api";
-import { LanguageProvider, useLang } from "./LanguageContext";
-import "../PageCss/tokens.css";
+import { LanguageProvider, useLang } from "./Languagecontext";
+import "../PageCss/Tokens.css";
 import "../PageCss/DashboardLayout.css";
 
 // ─────────────────────────────────────────────

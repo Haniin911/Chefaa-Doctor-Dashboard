@@ -6,7 +6,7 @@ import {
   Minus, Check, Ban, X, Info, AlertTriangle, CalendarX, Loader2,
 } from "lucide-react";
 import { useGetAppointmentsQuery } from "../store/api";
-import "../PageCss/tokens.css";
+import "../PageCss/Tokens.css";
 import "../PageCss/ClinicProgress.css";
 
 // ─────────────────────────────────────────────

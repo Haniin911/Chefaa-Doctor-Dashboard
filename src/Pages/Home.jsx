@@ -9,7 +9,7 @@ import {
 import { mapApiClinicToUi, useTodayAppointments } from "../components/DashboardLayout";
 import { useGetAppointmentsQuery, useCreateClinicMutation, useGetDoctorProfileQuery } from "../store/api";
 import { fetchDoctorProfile } from "../store/authSlice";
-import { useLang } from "../components/LanguageContext";
+import { useLang } from "../components/Languagecontext";
 import "../PageCss/Home.css";
 
 // ─────────────────────────────────────────────
