@@ -2,6 +2,8 @@
 
 The doctor portal of the **Shefaa** healthcare platform. Doctors use it to manage clinics and working hours, see the day's patients, write prescriptions, follow payments, and get AI summaries of their practice.
 
+**[Open the live site](https://chefaa-doctor-dashboard.vercel.app)**
+
 ![React](https://img.shields.io/badge/React-19-149eca?logo=react&logoColor=white)
 ![Redux Toolkit](https://img.shields.io/badge/Redux_Toolkit-RTK_Query-764abc?logo=redux&logoColor=white)
 ![Vite](https://img.shields.io/badge/Vite-8-646cff?logo=vite&logoColor=white)
